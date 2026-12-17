@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#10172b">
+  <title>Serpientes y Escaleras 3D</title>
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./effects.css?v=responsive-5">
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+</head>
+<body>
+  <div id="app">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Serpientes y Escaleras 3D">
+        <span class="brand-mark">✦</span><span>SERPientes <b>&</b> ESCALERAS <small>3D EDITION</small></span>
+      </a>
+      <div class="top-actions">
+        <button id="soundToggle" class="icon-btn" title="Activar o desactivar sonido" aria-label="Sonido">♫ <span>Sonido: ON</span></button>
+        <button id="resetBtn" class="ghost-btn">↻ Reiniciar</button>
+      </div>
+    </header>
+
+    <main>
+      <section id="menuScreen" class="screen menu-screen active">
+        <div class="menu-glow glow-one"></div><div class="menu-glow glow-two"></div>
+        <div class="menu-copy">
+          <div class="eyebrow">UN CLÁSICO, EN OTRA DIMENSIÓN</div>
+          <h1>SERPientes<br><span>& ESCALERAS</span><em>3D</em></h1>
+          <p>Sube por la suerte. Deslízate por la aventura.<br>El primero en llegar a la cima gana.</p>
+          <div class="menu-buttons">
+            <button id="playBtn" class="primary-btn">JUGAR <span>→</span></button>
+            <button id="instructionsBtn" class="secondary-btn">INSTRUCCIONES</button>
+            <button id="settingsBtn" class="secondary-btn">CONFIGURACIÓN</button>
+          </div>
+        </div>
+        <div class="menu-art" aria-hidden="true">
+          <div class="art-board">
+            <div class="art-tile"></div><div class="art-tile"></div><div class="art-tile"></div><div class="art-tile"></div>
+            <div class="art-tile"></div><div class="art-tile"></div><div class="art-tile"></div><div class="art-tile"></div>
+            <div class="art-tile"></div><div class="art-tile"></div><div class="art-tile"></div><div class="art-tile"></div>
+            <div class="art-tile"></div><div class="art-tile"></div><div class="art-tile"></div><div class="art-tile"></div>
+          </div>
+          <div class="art-die">⚄</div><div class="art-snake">〰</div>
+        </div>
+        <div class="menu-footer">3D BOARD GAME <span>•</span> 2–4 JUGADORES <span>•</span> 100 CASILLAS</div>
+      </section>
+
+      <section id="setupScreen" class="screen modal-screen">
+        <div class="dialog">
+          <button class="close-btn" data-close="setupScreen">×</button>
+          <div class="eyebrow">PREPARA LA PARTIDA</div>
+          <h2>Tu equipo</h2>
+          <label class="field-label" for="gameMode">Tipo de partida</label>
+          <select id="gameMode" class="select-field">
+            <option value="local">Multijugador local</option>
+            <option value="computer">Contra la computadora</option>
+          </select>
+          <label id="playerCountLabel" class="field-label" for="playerCount">Número de jugadores</label>
+          <select id="playerCount" class="select-field">
+            <option value="2">2 jugadores</option><option value="3">3 jugadores</option><option value="4">4 jugadores</option>
+          </select>
+          <div id="playerFields" class="player-fields"></div>
+          <button id="startGameBtn" class="primary-btn full">COMENZAR PARTIDA <span>→</span></button>
+        </div>
+      </section>
+
+      <section id="settingsScreen" class="screen modal-screen">
+        <div class="dialog">
+          <button class="close-btn" data-close="settingsScreen" aria-label="Cerrar">×</button>
+          <div class="eyebrow">PERSONALIZA TU AVENTURA</div>
+          <h2>Configuración</h2>
+          <label class="field-label" for="themeSelect">Tema del tablero</label>
+          <select id="themeSelect" class="select-field">
+            <option value="jungle">Jungla</option>
+            <option value="sky">Cielo</option>
+            <option value="volcano">Volcán</option>
+            <option value="space">Espacio</option>
+          </select>
+          <label class="field-label" for="volumeControl">Volumen de efectos <span id="volumeValue">70%</span></label>
+          <input id="volumeControl" class="range-field" type="range" min="0" max="100" value="70">
+          <label class="check-field"><input id="reduceMotion" type="checkbox"> Reducir animaciones y destellos</label>
+          <button class="primary-btn full" data-close="settingsScreen">LISTO</button>
+        </div>
+      </section>
+
+      <section id="instructionsScreen" class="screen modal-screen">
+        <div class="dialog instructions-dialog">
+          <button class="close-btn" data-close="instructionsScreen">×</button>
+          <div class="eyebrow">CÓMO JUGAR</div><h2>Reglas de la aventura</h2>
+          <ol>
+            <li>Juega con otras personas o contra la computadora. Todos empiezan en la casilla 1.</li>
+            <li>En tu turno, pulsa <b>Lanzar dado</b> y avanza el número indicado.</li>
+            <li>Si llegas a la base de una escalera, subirás automáticamente.</li>
+            <li>Si caes en la cabeza de una serpiente, bajarás hasta su cola.</li>
+            <li>Necesitas el número exacto para llegar a la casilla 100.</li>
+            <li>Gana quien llegue primero a la última casilla.</li>
+          </ol>
+          <p class="hint">Arrastra o desliza para girar el tablero, usa la rueda o pellizca para el zoom y pulsa Centrar cámara para volver a la vista inicial.</p>
+          <button class="primary-btn full" data-close="instructionsScreen">ENTENDIDO</button>
+        </div>
+      </section>
+
+      <section id="gameScreen" class="screen game-screen">
+        <div class="game-heading">
+          <div><div class="eyebrow">LA CARRERA HACIA LA CIMA</div><h2>Tablero de juego</h2></div>
+          <div class="turn-pill"><span class="turn-dot" id="turnDot"></span><span id="turnLabel">Turno de Jugador 1</span></div>
+        </div>
+        <div class="game-layout">
+          <aside class="side-panel">
+            <div class="panel-heading"><span>JUGADORES</span><span class="live-tag">EN PARTIDA</span></div>
+            <div id="playerList" class="player-list"></div>
+            <div class="panel-divider"></div>
+            <div class="panel-heading"><span>ACTIVIDAD</span><span class="activity-icon">⌁</span></div>
+            <div id="history" class="history"><p class="history-empty">Los movimientos aparecerán aquí.</p></div>
+          </aside>
+          <div class="board-wrap">
+            <div id="sceneHost" class="scene-host">
+              <div class="scene-loading" id="sceneLoading">Preparando tablero 3D…</div>
+              <div class="scene-controls"><span>⟲ Arrastra o desliza para girar · pellizca para zoom</span><button id="centerCameraBtn" class="camera-btn" type="button">Centrar cámara</button></div>
+            </div>
+          </div>
+          <aside class="action-panel">
+            <div class="dice-caption">DADO DE LA SUERTE</div>
+            <div id="diceStage" class="dice-stage"><div class="dice-fallback">⚄</div></div>
+            <div id="diceResult" class="dice-result">—</div>
+            <button id="rollBtn" class="primary-btn roll-btn" disabled>LANZAR DADO <span>↗</span></button>
+            <p id="actionMessage" class="action-message">Esperando el primer lanzamiento.</p>
+            <div class="panel-divider"></div>
+            <div class="mini-rules"><b>OBJETIVO</b><p>Llega exactamente a la casilla <strong>100</strong>. ¡Cuidado con las serpientes!</p></div>
+          </aside>
+        </div>
+      </section>
+    </main>
+    <div id="victoryScreen" class="victory-screen">
+      <div class="confetti" id="confetti"></div>
+      <div class="victory-card"><div class="trophy">🏆</div><div class="eyebrow">¡TENEMOS UN CAMPEÓN!</div><h2 id="winnerName">Jugador 1</h2><p>Ha conquistado la casilla 100.</p><div class="victory-actions"><button id="playAgainBtn" class="primary-btn">JUGAR DE NUEVO</button><button id="menuBtn" class="secondary-btn">MENÚ PRINCIPAL</button></div></div>
+    </div>
+    <div id="toast" class="toast" role="status"></div>
+  </div>
+  <script type="module" src="./game.js?v=20261217-7"></script>
+</body>
+</html>
